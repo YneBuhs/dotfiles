@@ -18,6 +18,9 @@ claude/*
 !claude/skills/pr-ready-check/**
 !claude/skills/pr-writing/
 !claude/skills/pr-writing/**
+!claude/supervisor/
+!claude/supervisor/*.py
+!claude/supervisor/README.md
 
 # vim
 *.un~
