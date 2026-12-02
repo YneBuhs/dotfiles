@@ -2,11 +2,13 @@
 # One tmux session per project: claude on the left, shell on the right.
 set -euo pipefail
 
-dir=$(realpath -m "${1/#\~/$HOME}")
+dir="${1/#\~/$HOME}"
 if [ ! -d "$dir" ]; then
   tmux display-message "no such dir: $dir"
   exit 0
 fi
+# portable stand-in for `realpath -m` (macOS realpath lacks -m)
+dir=$(cd "$dir" && pwd -P)
 
 # tmux treats . and : in session names as target separators
 name=$(basename "$dir" | tr '.:' '__')
